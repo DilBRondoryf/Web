@@ -56,3 +56,5 @@ main
 
 
 ## Задачи и уровень их выполнения будут находиться в GitHub Issues и GitHub Projects
+
+Ссылка: https://github.com/users/varvarazozulenko/projects/1/views/1

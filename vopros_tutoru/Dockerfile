@@ -12,8 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && mkdir -p /data \
     && chown -R appuser:appuser /app /data
 
-COPY bot.py .
-RUN chown appuser:appuser bot.py
+COPY bot.py config.py .
+RUN chown appuser:appuser bot.py config.py
 
 USER appuser
 

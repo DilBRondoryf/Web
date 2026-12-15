@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name: practice-platform
 
 services:
@@ -51,11 +52,15 @@ services:
       - "${FRONTEND_PORT:-3000}:80"
     restart: unless-stopped
 
+=======
+services:
+>>>>>>> 5faa0561e82c58d5902cd94ac51e3ba2bddba47a
   bot:
     build:
       context: ./vopros_tutoru
       dockerfile: Dockerfile
     env_file:
+<<<<<<< HEAD
       - path: ./.env
         required: false
     environment:
@@ -65,6 +70,16 @@ services:
       APP_ENV: ${APP_ENV:-production}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       BACKEND_URL: ${BACKEND_URL:-http://backend:8000}
+=======
+      - path: ./vopros_tutoru/.env
+        required: false
+      - path: ./.env
+        required: false
+    environment:
+      DB_FILE: /data/bot_data.db
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+>>>>>>> 5faa0561e82c58d5902cd94ac51e3ba2bddba47a
     volumes:
       - bot_data:/data
     restart: unless-stopped
@@ -75,6 +90,7 @@ services:
     security_opt:
       - no-new-privileges:true
     stop_grace_period: 30s
+<<<<<<< HEAD
     depends_on:
       db:
         condition: service_healthy
@@ -83,4 +99,8 @@ services:
 
 volumes:
   postgres_data:
+=======
+
+volumes:
+>>>>>>> 5faa0561e82c58d5902cd94ac51e3ba2bddba47a
   bot_data:

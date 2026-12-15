@@ -4,10 +4,13 @@
 !.env.example
 !.env.*.example
 
+<<<<<<< HEAD
 # Local Docker/runtime files
 docker-compose.override.yml
 *.log
 
+=======
+>>>>>>> 5faa0561e82c58d5902cd94ac51e3ba2bddba47a
 # Python
 __pycache__/
 *.py[cod]

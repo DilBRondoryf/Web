@@ -1,0 +1,9 @@
+{
+  "name": "practice-platform-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static frontend shell served by Nginx",
+  "scripts": {
+    "start": "echo 'Frontend is served by Nginx in Docker'"
+  }
+}

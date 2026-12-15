@@ -78,7 +78,7 @@ async def create_user(
 
         if data.role_id != "student":
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=422,
                 detail="Only students can belong to a group",
             )
 

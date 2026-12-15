@@ -1,60 +1,28 @@
-## Структура проекта
+# PracticePlatform
 
-main
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/                 # Общие маршруты API
-│   │   ├── core/                # Настройки, конфигурация
-│   │   ├── database/            # Подключение к БД
-│   │   ├── models/              # Общие модели БД
-│   │   ├── schemas/             # Общие Pydantic-схемы
-│   │   ├── modules/
-│   │   │   ├── attendance/     # Посещаемость
-│   │   │   ├── grades/          # Успеваемость
-│   │   │   ├── documents/       # Генерация документов
-│   │   │   ├── workload/        # Генератор нагрузки
-│   │   │   ├── comments/        # Комментарии педагогов
-│   │   │   └── knowledge/       # База инструкций
-│   │   └── main.py
-│   │
-│   ├── tests/
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── src/
-│   │   ├── app/                 # Запуск приложения, маршруты
-│   │   ├── components/          # Общие компоненты
-│   │   ├── features/
-│   │   │   ├── attendance/
-│   │   │   ├── grades/
-│   │   │   ├── documents/
-│   │   │   ├── workload/
-│   │   │   ├── comments/
-│   │   │   └── knowledge/
-│   │   ├── services/            # Запросы к API
-│   │   └── types/               # Общие типы TypeScript
-│   ├── package.json
-│   └── Dockerfile
-│
-├── bot/
-│   └── anonymous-feedback/      # Бот анонимных обращений
-│
-├── docs/
-│   ├── requirements.md          # Требования заказчика
-│   ├── architecture.md           # Архитектура проекта
-│   ├── api-contracts.md          # Согласованные API
-│   ├── database.md               # Структура БД
-│   ├── task-distribution.md      # Распределение задач
-│   └── meeting-notes/             # Итоги встреч (папка для PM)
-│
-├── .gitignore
-├── .env.example
-├── README.md
-└── docker-compose.yml
+Монорепозиторий учебной платформы: FastAPI backend, PostgreSQL, Telegram-бот и frontend-shell.
 
+## Быстрый старт
 
-## Задачи и уровень их выполнения будут находиться в GitHub Issues и GitHub Projects
+```powershell
+Copy-Item .env.example .env
+notepad .env
+docker compose up -d --build
+```
 
-Ссылка: https://github.com/users/varvarazozulenko/projects/1/views/1
+После запуска:
+
+- frontend: <http://localhost:3000>
+- backend/OpenAPI: <http://localhost:8000/docs>
+- backend readiness: <http://localhost:8000/health/ready>
+
+Все сервисы запускаются из корня через `docker-compose.yml`. Backend перед стартом применяет Alembic-миграции и заполняет справочник ролей. Локальные `.env`, базы и секреты не коммитятся.
+
+## Структура
+
+- `backend/` — FastAPI, SQLAlchemy, Alembic, JWT и тесты;
+- `frontend/` — Nginx shell с проксированием `/api` в backend;
+- `vopros_tutoru/` — Telegram-бот анонимных обращений;
+- `docs/` — архитектура, API-контракт, Docker и правила разработки.
+
+Полная инструкция: [docs/docker.md](docs/docker.md). Контракт API: [docs/api-contracts.md](docs/api-contracts.md).

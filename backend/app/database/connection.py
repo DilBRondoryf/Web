@@ -34,3 +34,8 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
     async with SessionLocal() as session:
         yield session
+
+
+async def dispose_engine() -> None:
+    if engine is not None:
+        await engine.dispose()

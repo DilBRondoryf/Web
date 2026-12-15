@@ -1,0 +1,16 @@
+services:
+  bot:
+    build:
+      context: ./vopros_tutoru
+      dockerfile: Dockerfile
+    env_file:
+      - ./vopros_tutoru/.env
+    environment:
+      DB_FILE: /data/bot_data.db
+    volumes:
+      - bot_data:/data
+    restart: unless-stopped
+    init: true
+
+volumes:
+  bot_data:

@@ -25,7 +25,7 @@ try:
 except ValueError:
     raise ValueError('ADMIN_ID должен содержать только цифры. Например: ADMIN_ID=123456789')
 
-DB_FILE = 'bot_data.db'
+DB_FILE = os.getenv('DB_FILE', 'bot_data.db')
 
 
 def db():
